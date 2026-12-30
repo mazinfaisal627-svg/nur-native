@@ -13,7 +13,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -q nur_native.zip
+        run: |
+          if [ -f nur_native.zip ]; then unzip -q nur_native.zip
+          elif [ -f Nur_Native_Full.zip ]; then unzip -q Nur_Native_Full.zip
+          else echo 'project zip not found'; exit 1; fi
 
       - name: Static check (no Flutter needed)
         working-directory: Nur_Native
